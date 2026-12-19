@@ -1,0 +1,65 @@
+﻿.stMainBlockContainer {max-width:1180px; padding:4.6rem 4% 2rem}
+[data-testid="stSidebar"] {border-right:1px solid #dbe8df}
+[data-testid="stSidebar"] h2, .stMain h3 {letter-spacing:-.035em; padding:0; color:#064e3b}
+[data-testid="stSidebar"] h2 {font-size:1.35rem}
+.lab,.hero span {font-size:.72rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase}
+.lab {color:#06773d}
+.hero {
+ display:flex; align-items:center; justify-content:space-between; gap:2rem;
+ background:radial-gradient(ellipse at right bottom,#107e53,transparent 65%),#064e3b;
+ border-radius:24px; padding:clamp(24px,4vw,52px); color:white; overflow:hidden
+}
+.hero span {color:#a8f4c9}
+.hero h1 {font-size:clamp(2rem,3.6vw,3.55rem); color:white; line-height:1.06; letter-spacing:-.055em; padding:14px 0}
+.hero p {max-width:52ch; color:#e0f5eb; margin:0; line-height:1.6}
+.scanner {
+ position:relative; flex:0 0 154px; height:162px; margin:0 4%;
+ background:linear-gradient(#65fba4,#65fba4) left top,linear-gradient(#65fba4,#65fba4) right top,
+ linear-gradient(#65fba4,#65fba4) left bottom,linear-gradient(#65fba4,#65fba4) right bottom;
+ background-size:22px 3px; background-repeat:no-repeat
+}
+.scanner:before,.scanner:after {content:""; position:absolute; inset:0 0 auto; height:22px; border-inline:3px solid #65fba4}
+.scanner:after {inset:auto 0 0}
+.sheet {
+ position:absolute; inset:13px 26px; border-radius:6px; background:white;
+ box-shadow:0 13px 24px #00291d55,8px 5px #bce5cf,-7px 8px #8dcdb0;
+ transform:rotate(7deg); animation:float 5s ease-in-out infinite alternate
+}
+.sheet i {position:absolute; inset:42px 15px 22px; background:repeating-linear-gradient(#d3e7dd 0 4px,transparent 4px 12px)}
+.sheet:before {content:""; position:absolute; inset:17px 44px auto 15px; height:10px; background:#078b45; border-radius:2px}
+.scanner b {position:absolute; inset:48% -6px auto; height:2px; background:#5cff9e; box-shadow:0 0 9px 2px #23ef82; animation:sweep 3.5s ease-in-out infinite alternate}
+@keyframes sweep {from {transform:translateY(-60px)} to {transform:translateY(60px)}}
+@keyframes float {to {transform:translateY(-6px) rotate(4deg)}}
+.st-key-upload,.st-key-results {
+ background:white; border:1px solid #dbe8df; border-radius:20px;
+ padding:clamp(16px,2.5vw,32px); box-shadow:0 8px 26px #064e3b09
+}
+[data-testid="stFileUploaderDropzone"] {
+ display:flex; flex-wrap:wrap; justify-content:center; gap:18px;
+ background:#f4fbf6; padding:32px 16px; border:1.5px dashed #78b995; border-radius:16px;
+ transition:background .2s
+}
+[data-testid="stFileUploaderDropzone"]:hover {background:#eaf7ee}
+[data-testid="stFileUploaderDropzoneInstructions"] {display:none}
+[data-testid="stFileUploaderDropzone"]:before {
+ content:"Déposez votre photo ici\A JPG · JPEG · PNG"; white-space:pre-line;
+ text-align:center; color:#064e3b; line-height:1.7; font-weight:600
+}
+[data-testid="stFileUploaderDropzone"] button {font-size:0; color:#064e3b; background:white; border:1px solid #9bc9af}
+[data-testid="stFileUploaderDropzone"] button * {display:none}
+[data-testid="stFileUploaderDropzone"] button:after {content:"Choisir un fichier"; font-size:.94rem; padding:6px 12px}
+.stMain :is(.stButton,.stDownloadButton) button {
+ min-height:48px; border:none; background:#067a3d; color:white; border-radius:12px;
+ transition:background .2s,box-shadow .2s
+}
+.stMain :is(.stButton,.stDownloadButton) button:hover:enabled {background:#064e3b; box-shadow:0 5px 16px #078b4533}
+.stMain .stButton button:disabled {background:#eaf7ee; color:#39664f; opacity:1}
+[data-testid="stMetricValue"] {font-size:clamp(1rem,1.8vw,1.45rem); color:#064e3b}
+.stMain img {border-radius:12px; max-height:65vh; object-fit:contain; background:#f1f6f3}
+.credits {text-align:center; color:#52685c; font-size:.82rem; margin-top:1rem; padding:20px 0; border-top:1px solid #dbe8df}
+@media(max-width:1000px) {.scanner {display:none}}
+@media(max-width:600px) {.hero {padding:22px} .stMainBlockContainer {padding-inline:14px}}
+@media(prefers-reduced-motion:reduce) {
+ .sheet,.scanner b {animation:none}
+ .stMain button,[data-testid="stFileUploaderDropzone"] {transition:none!important}
+}
