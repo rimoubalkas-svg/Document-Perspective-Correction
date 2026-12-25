@@ -4,6 +4,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from src.boundaries import order_points, ranked
 from src.preprocessing import load_image, preprocess_image
 
 
@@ -11,7 +12,7 @@ OUTPUT_DIR = Path("data/processed")
 INPUT_PATH = Path("data/raw/document.jpg")
 
 
-def order_points(points):
+def _legacy_order(points):
     """Return corners in TL, TR, BR, BL order."""
     pts = np.asarray(points, dtype=np.float32).reshape(4, 2)
 
@@ -126,14 +127,14 @@ def find_quadrilateral(edges, image_shape):
 
                 if valid_quad(points, image_shape):
                     try:
-                        return order_points(points)
+                        return _legacy_order(points)
                     except ValueError:
                         continue
 
     return None
 
 
-def detect_document(image, edges):
+def detect_legacy(image, edges):
     """
     Find a document quadrilateral using multiple strategies.
 
@@ -218,7 +219,7 @@ def detect_document(image, edges):
                     if valid_quad(points, image.shape):
                         try:
                             return (
-                                order_points(points),
+                                _legacy_order(points),
                                 "Threshold contours",
                                 diagnostics
                             )
@@ -258,7 +259,7 @@ def detect_document(image, edges):
                 if valid_quad(points, image.shape):
                     try:
                         return (
-                            order_points(points),
+                            _legacy_order(points),
                             "Hough approximate rectangle",
                             diagnostics
                         )
@@ -270,6 +271,17 @@ def detect_document(image, edges):
         "Check closed_edges.png and ensure all four "
         "corners of the document are visible."
     )
+
+
+def detect_document(image, edges):
+    result = ranked(image, edges)
+    if result is not None:
+        return result
+    corners, method, diagnostics = detect_legacy(image, edges)
+    h, w = image.shape[:2]
+    if cv2.contourArea(corners) > .96 * h * w or np.ptp(image) == 0:
+        raise ValueError("Contour du cadre uniquement.")
+    return order_points(corners), method, diagnostics
 
 
 def draw_document_corners(image, corners):

@@ -2,6 +2,13 @@ opencv-python
 numpy
 Pillow
 matplotlib
-streamlit
+streamlit>=1.67
+pandas
 scikit-image
 pytest
+
+scikit-learn==1.9.1
+joblib
+fastapi
+uvicorn
+httpx

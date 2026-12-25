@@ -8,3 +8,10 @@ __pycache__/
 !.env.example
 .vscode/
 .idea/
+
+*.bak
+.streamlit/secrets.toml
+data/raw/*
+data/quality*
+models/
+artifacts/

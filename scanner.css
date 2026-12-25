@@ -1,4 +1,4 @@
-﻿.stMainBlockContainer {max-width:1180px; padding:4.6rem 4% 2rem}
+.stMainBlockContainer {max-width:1180px; padding:4.6rem 4% 2rem}
 [data-testid="stSidebar"] {border-right:1px solid #dbe8df}
 [data-testid="stSidebar"] h2, .stMain h3 {letter-spacing:-.035em; padding:0; color:#064e3b}
 [data-testid="stSidebar"] h2 {font-size:1.35rem}
@@ -36,7 +36,7 @@
 }
 [data-testid="stFileUploaderDropzone"] {
  display:flex; flex-wrap:wrap; justify-content:center; gap:18px;
- background:#f4fbf6; padding:32px 16px; border:1.5px dashed #78b995; border-radius:16px;
+ background:linear-gradient(125deg,#fff,#eaf7ee); padding:32px 16px; border:1.5px dashed #78b995; border-radius:16px;
  transition:background .2s
 }
 [data-testid="stFileUploaderDropzone"]:hover {background:#eaf7ee}
@@ -63,3 +63,12 @@
  .sheet,.scanner b {animation:none}
  .stMain button,[data-testid="stFileUploaderDropzone"] {transition:none!important}
 }
+
+.stMain [data-testid="stVerticalBlockBorderWrapper"] {
+ border-radius:16px; background:#fff; box-shadow:0 5px 20px #064e3b08
+}
+.stMain [data-testid="stMetric"] {background:linear-gradient(145deg,#fff,#eaf7ee);padding:12px;border-radius:14px}
+[data-testid="stSidebar"] [role="radiogroup"] {gap:.45rem}
+[data-testid="stSidebar"] [role="radiogroup"] label {padding:.25rem .5rem;border-radius:10px}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {background:#eaf7ee;color:#064e3b}
+@media(max-width:640px){.hero p{font-size:.9rem}.stMain [data-testid="stMetric"]{padding:8px}}
